@@ -1,14 +1,5 @@
-local owenn = loadstring(game:HttpGet("https://raw.githubusercontent.com/Companion/owenn/refs/heads/main/owennui.lua"))()
-local loader = "https://raw.githubusercontent.com/Companion/owenn/refs/heads/main/loader.lua"
-
-local ui = owenn:window("Loader", 380, 220, {
-	keys = { "owennwtf" },
-	discord = "https://discord.gg/owen",
-	skipLoader = true,
-})
-ui.hide()
-
 local BASE = "https://raw.githubusercontent.com/Companion/Scripts/refs/heads/main/"
+local loader = "https://raw.githubusercontent.com/Companion/owenn/refs/heads/main/loader.lua"
 
 local registry = {
 	place = {
@@ -34,13 +25,11 @@ local registry = {
 		[8786713187] = "oil-empire.lua",
 	},
 }
-local DEFAULT = "universal.lua"
 
-local placeId, gameId = game.PlaceId, game.GameId
-local file = registry.place[placeId] or registry.game[gameId] or DEFAULT
-local isDefault = (file == DEFAULT)
+local file = registry.place[game.PlaceId] or registry.game[game.GameId]
+if not file then return end
 
-if not isDefault then
+do
 	local payload = string.format("loadstring(game:HttpGet(%q))()", loader)
 	local q = queue_on_teleport
 		or (syn and syn.queue_on_teleport)
@@ -49,6 +38,15 @@ if not isDefault then
 		or (getgenv and getgenv().queue_on_teleport)
 	if type(q) == "function" then pcall(q, payload) end
 end
+
+local owenn = loadstring(game:HttpGet("https://raw.githubusercontent.com/Companion/owenn/refs/heads/main/owennui.lua"))()
+
+local ui = owenn:window("Loader", 380, 220, {
+	keys = { "owennwtf" },
+	discord = "https://discord.gg/owen",
+	skipLoader = true,
+})
+ui.hide()
 
 ui.toast(("Loading %s..."):format(file), 2, "bottom", "info")
 
@@ -61,12 +59,6 @@ local function fetch(url)
 end
 
 local body, err = fetch(BASE .. file)
-
-if not body and not isDefault then
-	warn(("[loader] %s missing (%s) falling back to %s"):format(file, err, DEFAULT))
-	ui.toast(("%s not found, loading universal"):format(file), 3, "bottom", "warning")
-	body, err = fetch(BASE .. DEFAULT)
-end
 
 if not body then
 	warn("[loader] fetch failed:", err)
