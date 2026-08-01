@@ -1,7 +1,5 @@
-assets = true
+assets = false
 assetimage = false
 
 Assets = {
-342122048,
-4040478754,
 }
