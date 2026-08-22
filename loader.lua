@@ -5,7 +5,6 @@ local registry = {
 	place = {
 		[111835260646713]  = "generic-blood-ragdoll-fighting.lua",
 		[103854444055060]  = "silent-assassins.lua",
-		[893973440]        = "flee-the-facility.lua",
 		[7871169780]       = "bLockerman's-Minesweeper.lua",
 		[5244411056]       = "bloxy-bingo.lua",
 		[108843562394237]  = "monkey-tag.lua",
@@ -23,6 +22,7 @@ local registry = {
 		[9534705677] = "sniper-arena.lua",
 		[7200297228] = "loot-hero.lua",
 		[8786713187] = "oil-empire.lua",
+		[372226183]  = "flee-the-facility.lua",
 	},
 }
 
